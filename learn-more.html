@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn More - Algae Blooms</title>
+    <link rel="stylesheet" href="learn-more.css">
+    <script src="learn-more-translations.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1 data-i18n="pageTitle">📚 Understanding Algae Blooms</h1>
+                <p data-i18n="pageSubtitle">Educational Resources & Research</p>
+            </div>
+            <div class="header-controls">
+                <a href="index.html" class="back-btn" data-i18n="backBtn">← Back to Simulator</a>
+                <button id="learnLangBtn" class="lang-toggle">Tiếng Việt</button>
+                <button id="learnDarkModeBtn" class="dark-mode-toggle">🌙 Dark Mode</button>
+            </div>
+        </header>
+
+        <main>
+            <section class="intro-section">
+                <h2 data-i18n="introTitle">What Are Algae Blooms?</h2>
+                <p data-i18n="introText">Algae blooms are rapid increases in the population of algae in aquatic systems.
+                    While algae are a
+                    natural part of aquatic ecosystems, excessive growth can create harmful conditions known as Harmful
+                    Algal Blooms (HABs).</p>
+            </section>
+
+            <section class="timeline-section">
+                <h2 data-i18n="timelineTitle">📅 Historical Timeline of Major Algae Bloom Events</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1972</div>
+                        <div class="timeline-content">
+                            <h3 data-i18n="timeline1Title">Lake Erie Crisis</h3>
+                            <p data-i18n="timeline1Text">Lake Erie declared "dead" due to severe eutrophication and
+                                algae blooms from agricultural runoff. Led to Clean Water Act.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1987-1988</div>
+                        <div class="timeline-content">
+                            <h3 data-i18n="timeline2Title">North Carolina Red Tide</h3>
+                            <p data-i18n="timeline2Text">Massive Pfiesteria outbreak killed over 1 billion fish, caused
+                                human health issues. $60M+ in economic losses.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2005</div>
+                        <div class="timeline-content">
+                            <h3 data-i18n="timeline3Title">Florida Red Tide Disaster</h3>
+                            <p data-i18n="timeline3Text">17-month red tide event killed 300+ manatees, 100+ dolphins,
+                                countless fish. Tourism losses exceeded $200M.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2011</div>
+                        <div class="timeline-content">
+                            <h3 data-i18n="timeline4Title">Great Atlantic Sargassum Belt Begins</h3>
+                            <p data-i18n="timeline4Text">First appearance of unprecedented Sargassum blooms in
+                                Caribbean. Now annual event affecting entire region.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2014</div>
+                        <div class="timeline-content">
+                            <h3 data-i18n="timeline5Title">Toledo Water Crisis</h3>
+                            <p data-i18n="timeline5Text">Lake Erie cyanobacteria bloom contaminated Toledo's water
+                                supply. 500,000 people without drinking water for 3 days.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2018</div>
+                        <div class="timeline-content">
+                            <h3 data-i18n="timeline6Title">Florida's Worst Year</h3>
+                            <p data-i18n="timeline6Text">Dual crisis: Red tide on Gulf Coast + blue-green algae on
+                                Atlantic Coast. State of emergency declared.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2021</div>
+                        <div class="timeline-content">
+                            <h3 data-i18n="timeline7Title">Piney Point Disaster</h3>
+                            <p data-i18n="timeline7Text">215M gallons of nutrient-rich wastewater released into Tampa
+                                Bay. Triggered massive red tide and fish kills.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2023</div>
+                        <div class="timeline-content">
+                            <h3 data-i18n="timeline8Title">Record Sargassum Bloom</h3>
+                            <p data-i18n="timeline8Text">24+ million tons of Sargassum - largest bloom ever recorded.
+                                Caribbean beaches buried under seaweed.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="types-section">
+                <h2 data-i18n="typesTitle">🦠 Types of Algae Blooms</h2>
+
+                <div class="type-card">
+                    <h3 data-i18n="cyanobacteriaTitle">Cyanobacteria (Blue-Green Algae)</h3>
+                    <p><strong data-i18n="cyanobacteriaChar">Characteristics:</strong> <span
+                            data-i18n="cyanobacteriaCharText">Most common and dangerous type. Can produce toxins harmful
+                            to
+                            humans and animals.</span></p>
+                    <p><strong data-i18n="cyanobacteriaApp">Appearance:</strong> <span
+                            data-i18n="cyanobacteriaAppText">Blue-green, pea soup-like water, surface scum</span></p>
+                    <p><strong data-i18n="cyanobacteriaTox">Toxins:</strong> <span
+                            data-i18n="cyanobacteriaToxText">Microcystins, cylindrospermopsin, anatoxins</span></p>
+                    <p><strong data-i18n="cyanobacteriaHealth">Health Risks:</strong> <span
+                            data-i18n="cyanobacteriaHealthText">Liver damage, neurological effects, skin
+                            irritation</span></p>
+                </div>
+
+                <div class="type-card">
+                    <h3 data-i18n="redTideTitle">Red Tide (Dinoflagellates)</h3>
+                    <p><strong data-i18n="redTideChar">Characteristics:</strong> <span
+                            data-i18n="redTideCharText">Marine algae blooms that discolor water</span></p>
+                    <p><strong data-i18n="redTideApp">Appearance:</strong> <span data-i18n="redTideAppText">Red, brown,
+                            or rust-colored water</span></p>
+                    <p><strong data-i18n="redTideTox">Toxins:</strong> <span data-i18n="redTideToxText">Brevetoxins,
+                            saxitoxins</span></p>
+                    <p><strong data-i18n="redTideHealth">Health Risks:</strong> <span
+                            data-i18n="redTideHealthText">Respiratory irritation, shellfish poisoning, fish kills</span>
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <h3 data-i18n="greenAlgaeTitle">Green Algae</h3>
+                    <p><strong data-i18n="greenAlgaeChar">Characteristics:</strong> <span
+                            data-i18n="greenAlgaeCharText">Common in nutrient-rich freshwater</span></p>
+                    <p><strong data-i18n="greenAlgaeApp">Appearance:</strong> <span data-i18n="greenAlgaeAppText">Bright
+                            green water, floating mats</span></p>
+                    <p><strong data-i18n="greenAlgaeImpact">Impact:</strong> <span
+                            data-i18n="greenAlgaeImpactText">Oxygen depletion, blocks sunlight</span></p>
+                    <p><strong data-i18n="greenAlgaeHealth">Health Risks:</strong> <span
+                            data-i18n="greenAlgaeHealthText">Generally less toxic but can cause oxygen depletion</span>
+                    </p>
+                </div>
+
+                <div class="type-card">
+                    <h3 data-i18n="brownAlgaeTitle">Brown Algae (Diatoms)</h3>
+                    <p><strong data-i18n="brownAlgaeChar">Characteristics:</strong> <span
+                            data-i18n="brownAlgaeCharText">Silica-based cell walls</span></p>
+                    <p><strong data-i18n="brownAlgaeApp">Appearance:</strong> <span data-i18n="brownAlgaeAppText">Brown
+                            or golden water</span></p>
+                    <p><strong data-i18n="brownAlgaeImpact">Impact:</strong> <span data-i18n="brownAlgaeImpactText">Can
+                            produce domoic acid</span></p>
+                    <p><strong data-i18n="brownAlgaeHealth">Health Risks:</strong> <span
+                            data-i18n="brownAlgaeHealthText">Amnesic shellfish poisoning</span></p>
+                </div>
+
+                <div class="type-card highlight">
+                    <h3 data-i18n="sargassumTitle">🌊 Sargassum (Pelagic Seaweed)</h3>
+                    <p><strong data-i18n="sargassumChar">Characteristics:</strong> <span
+                            data-i18n="sargassumCharText">Large brown macroalgae forming massive floating mats in open
+                            ocean</span></p>
+                    <p><strong data-i18n="sargassumApp">Appearance:</strong> <span
+                            data-i18n="sargassumAppText">Golden-brown seaweed with berry-like gas bladders, can form
+                            rafts
+                            miles wide</span></p>
+                    <p><strong data-i18n="sargassumLoc">Location:</strong> <span data-i18n="sargassumLocText">Caribbean
+                            Sea, Gulf of Mexico, West Africa - "Great Atlantic Sargassum
+                            Belt"</span></p>
+                    <p><strong data-i18n="sargassumImpact">Impact:</strong> <span
+                            data-i18n="sargassumImpactText">Massive beach strandings, decomposition depletes oxygen,
+                            releases
+                            hydrogen sulfide (rotten egg smell), smothers coral reefs and seagrass beds</span></p>
+                    <p><strong data-i18n="sargassumEcon">Economic Impact:</strong> <span
+                            data-i18n="sargassumEconText">$120+ million annually in cleanup costs for Caribbean nations,
+                            tourism losses, fishing disruption</span></p>
+                    <p><strong data-i18n="sargassumCrisis">Recent Crisis:</strong> <span
+                            data-i18n="sargassumCrisisText">Since 2011, unprecedented blooms reaching 20+ million tons
+                            annually. Climate change and nutrient runoff from Amazon River deforestation are major
+                            drivers.</span>
+                    </p>
+                    <p><strong data-i18n="sargassumHealth">Health Risks:</strong> <span
+                            data-i18n="sargassumHealthText">Respiratory issues from hydrogen sulfide gas, skin
+                            irritation,
+                            beach access blocked</span></p>
+                </div>
+            </section>
+
+            <section class="causes-section">
+                <h2 data-i18n="causesTitle">🌡️ Primary Causes</h2>
+                <div class="causes-grid">
+                    <div class="cause-item">
+                        <span class="cause-icon">🧪</span>
+                        <h3 data-i18n="nutrientPollution">Nutrient Pollution</h3>
+                        <p data-i18n="nutrientPollutionText">Excess nitrogen and phosphorus from agricultural runoff,
+                            sewage, and fertilizers</p>
+                    </div>
+                    <div class="cause-item">
+                        <span class="cause-icon">☀️</span>
+                        <h3 data-i18n="climateChange">Climate Change</h3>
+                        <p data-i18n="climateChangeText">Warmer water temperatures accelerate algae growth and extend
+                            bloom seasons</p>
+                    </div>
+                    <div class="cause-item">
+                        <span class="cause-icon">💧</span>
+                        <h3 data-i18n="stagnantWater">Stagnant Water</h3>
+                        <p data-i18n="stagnantWaterText">Low water flow allows nutrients to concentrate and algae to
+                            accumulate</p>
+                    </div>
+                    <div class="cause-item">
+                        <span class="cause-icon">🏭</span>
+                        <h3 data-i18n="urbanRunoff">Urban Runoff</h3>
+                        <p data-i18n="urbanRunoffText">Storm water carries pollutants, fertilizers, and organic matter
+                            into waterways</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="impacts-section">
+                <h2 data-i18n="impactsTitle">⚠️ Environmental & Economic Impacts</h2>
+                <ul class="impact-list">
+                    <li><strong data-i18n="impactOxygen">Oxygen Depletion:</strong> <span
+                            data-i18n="impactOxygenText">Dead zones where aquatic life cannot survive</span></li>
+                    <li><strong data-i18n="impactFish">Fish Kills:</strong> <span data-i18n="impactFishText">Mass
+                            mortality events affecting commercial and recreational fishing</span>
+                    </li>
+                    <li><strong data-i18n="impactWater">Drinking Water:</strong> <span
+                            data-i18n="impactWaterText">Contamination requiring expensive treatment</span></li>
+                    <li><strong data-i18n="impactTourism">Tourism:</strong> <span data-i18n="impactTourismText">Beach
+                            closures and loss of recreational activities</span></li>
+                    <li><strong data-i18n="impactProperty">Property Values:</strong> <span
+                            data-i18n="impactPropertyText">Waterfront properties lose value</span></li>
+                    <li><strong data-i18n="impactEconomic">Economic Cost:</strong> <span
+                            data-i18n="impactEconomicText">$4.6 billion annually in the United States alone</span></li>
+                </ul>
+            </section>
+
+            <section class="organizations-section">
+                <h2 data-i18n="orgsTitle">🌍 Organizations Fighting Algae Blooms</h2>
+
+                <div class="org-card">
+                    <h3 data-i18n="orgNOAA">NOAA - National Oceanic and Atmospheric Administration</h3>
+                    <p data-i18n="orgNOAAText">Monitors and forecasts harmful algal blooms, provides research and public
+                        alerts</p>
+                    <a href="https://www.noaa.gov/what-is-harmful-algal-bloom" target="_blank" rel="noopener noreferrer"
+                        data-i18n="orgNOAALink">Visit NOAA HAB Program →</a>
+                </div>
+
+                <div class="org-card">
+                    <h3 data-i18n="orgEPA">EPA - Environmental Protection Agency</h3>
+                    <p data-i18n="orgEPAText">Regulates water quality, provides guidelines for nutrient management</p>
+                    <a href="https://www.epa.gov/nutrientpollution/harmful-algal-blooms" target="_blank"
+                        rel="noopener noreferrer" data-i18n="orgEPALink">Visit EPA HAB Resources →</a>
+                </div>
+
+                <div class="org-card">
+                    <h3 data-i18n="orgWHO">WHO - World Health Organization</h3>
+                    <p data-i18n="orgWHOText">International health guidelines for cyanobacterial toxins in drinking and
+                        recreational water</p>
+                    <a href="https://www.who.int/water_sanitation_health/water-quality/guidelines/en/" target="_blank"
+                        rel="noopener noreferrer" data-i18n="orgWHOLink">Visit WHO Water Quality →</a>
+                </div>
+
+                <div class="org-card">
+                    <h3 data-i18n="orgTNC">The Nature Conservancy</h3>
+                    <p data-i18n="orgTNCText">Works on watershed protection and restoration projects globally</p>
+                    <a href="https://www.nature.org/en-us/what-we-do/our-priorities/provide-food-and-water-sustainably/"
+                        target="_blank" rel="noopener noreferrer" data-i18n="orgTNCLink">Visit TNC Water Programs →</a>
+                </div>
+
+                <div class="org-card">
+                    <h3 data-i18n="orgOcean">Ocean Conservancy</h3>
+                    <p data-i18n="orgOceanText">Advocates for ocean health and combats marine pollution</p>
+                    <a href="https://oceanconservancy.org/" target="_blank" rel="noopener noreferrer"
+                        data-i18n="orgOceanLink">Visit Ocean
+                        Conservancy →</a>
+                </div>
+            </section>
+
+            <section class="sargassum-section">
+                <h2 data-i18n="sargassumCrisisTitle">🌊 The Sargassum Crisis</h2>
+                <div class="sargassum-content">
+                    <p class="intro-text" data-i18n="sargassumIntro">Since 2011, the Caribbean and West Africa have
+                        faced an unprecedented
+                        ecological and economic crisis: massive influxes of Sargassum seaweed forming the "Great
+                        Atlantic Sargassum Belt" - the world's largest macroalgae bloom, visible from space.</p>
+
+                    <div class="crisis-stats">
+                        <div class="stat-highlight">
+                            <span class="big-number">20M+</span>
+                            <span class="stat-label" data-i18n="sargassumStat1">Tons Annually</span>
+                        </div>
+                        <div class="stat-highlight">
+                            <span class="big-number">5,500</span>
+                            <span class="stat-label" data-i18n="sargassumStat2">Miles Wide</span>
+                        </div>
+                        <div class="stat-highlight">
+                            <span class="big-number">$120M+</span>
+                            <span class="stat-label" data-i18n="sargassumStat3">Annual Cleanup Cost</span>
+                        </div>
+                    </div>
+
+                    <h3 data-i18n="sargassumWhyTitle">Why Is This Happening?</h3>
+                    <ul class="cause-list">
+                        <li><strong data-i18n="sargassumCause1">Amazon Deforestation:</strong> <span
+                                data-i18n="sargassumCause1Text">Increased nutrient runoff from cleared land
+                                fertilizes
+                                ocean waters</span></li>
+                        <li><strong data-i18n="sargassumCause2">Climate Change:</strong> <span
+                                data-i18n="sargassumCause2Text">Warmer ocean temperatures accelerate growth</span></li>
+                        <li><strong data-i18n="sargassumCause3">Ocean Currents:</strong> <span
+                                data-i18n="sargassumCause3Text">Changes in Atlantic circulation patterns concentrate
+                                blooms</span>
+                        </li>
+                        <li><strong data-i18n="sargassumCause4">Upwelling:</strong> <span
+                                data-i18n="sargassumCause4Text">Nutrient-rich deep water brought to surface off West
+                                Africa</span></li>
+                    </ul>
+
+                    <h3 data-i18n="sargassumImpactsTitle">Impacts on Communities</h3>
+                    <div class="impact-grid">
+                        <div class="impact-box">
+                            <h4 data-i18n="sargassumImpact1Title">🏖️ Tourism</h4>
+                            <p data-i18n="sargassumImpact1Text">Beach closures, foul odors, and unsightly piles drive
+                                tourists away. Caribbean nations
+                                lose millions in revenue.</p>
+                        </div>
+                        <div class="impact-box">
+                            <h4 data-i18n="sargassumImpact2Title">🐟 Fishing</h4>
+                            <p data-i18n="sargassumImpact2Text">Boats can't navigate through thick mats. Fish
+                                populations decline as seagrass beds are
+                                smothered.</p>
+                        </div>
+                        <div class="impact-box">
+                            <h4 data-i18n="sargassumImpact3Title">🏥 Health</h4>
+                            <p data-i18n="sargassumImpact3Text">Decomposing Sargassum releases hydrogen sulfide gas
+                                causing respiratory problems,
+                                especially for asthmatics.</p>
+                        </div>
+                        <div class="impact-box">
+                            <h4 data-i18n="sargassumImpact4Title">🪸 Ecosystems</h4>
+                            <p data-i18n="sargassumImpact4Text">Coral reefs and sea turtle nesting beaches are buried.
+                                Marine life suffocates under
+                                massive mats.</p>
+                        </div>
+                    </div>
+
+                    <h3 data-i18n="sargassumSolutionsTitle">Innovative Solutions Being Tested</h3>
+                    <div class="solution-cards">
+                        <div class="solution-card">
+                            <h4 data-i18n="sargassumSolution1Title">🚜 Harvesting & Removal</h4>
+                            <p data-i18n="sargassumSolution1Text">Specialized boats and beach equipment collect
+                                Sargassum before it reaches shore.
+                                Challenge:
+                                Scale and cost.</p>
+                        </div>
+                        <div class="solution-card">
+                            <h4 data-i18n="sargassumSolution2Title">♻️ Biofuel & Products</h4>
+                            <p data-i18n="sargassumSolution2Text">Converting Sargassum into biofuel, fertilizer, animal
+                                feed, and building materials.
+                                Creates
+                                economic value from waste.</p>
+                        </div>
+                        <div class="solution-card">
+                            <h4 data-i18n="sargassumSolution3Title">🛰️ Early Warning Systems</h4>
+                            <p data-i18n="sargassumSolution3Text">Satellite monitoring and AI prediction help
+                                communities prepare for incoming blooms.</p>
+                        </div>
+                        <div class="solution-card">
+                            <h4 data-i18n="sargassumSolution4Title">🌳 Reforestation</h4>
+                            <p data-i18n="sargassumSolution4Text">Protecting Amazon rainforest to reduce nutrient runoff
+                                at the source.</p>
+                        </div>
+                    </div>
+
+                    <h3 data-i18n="sargassumOrgsTitle">Organizations Working on Sargassum</h3>
+                    <ul class="org-list">
+                        <li><a href="https://www.sargassummonitoring.com/" target="_blank"
+                                rel="noopener noreferrer">Sargassum Monitoring - USF Optical Oceanography Lab</a></li>
+                        <li><a href="https://www.caribbeanclimate.bz/sargassum/" target="_blank"
+                                rel="noopener noreferrer">Caribbean Community Climate Change Centre</a></li>
+                        <li><a href="https://www.fao.org/in-action/sargassum/en/" target="_blank"
+                                rel="noopener noreferrer">FAO - Sargassum Uses Guide</a></li>
+                        <li><a href="https://www.unep.org/news-and-stories/story/turning-tide-sargassum" target="_blank"
+                                rel="noopener noreferrer">UNEP - Turning the Tide on Sargassum</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="research-section">
+                <h2 data-i18n="researchTitle">🔬 Current Research & Solutions</h2>
+
+                <div class="research-card">
+                    <h3 data-i18n="researchCard1Title">Early Detection Systems</h3>
+                    <p data-i18n="researchCard1Text">Satellite monitoring, AI-powered prediction models, and real-time
+                        water quality sensors help
+                        detect blooms before they become severe.</p>
+                </div>
+
+                <div class="research-card">
+                    <h3 data-i18n="researchCard2Title">Nutrient Management</h3>
+                    <p data-i18n="researchCard2Text">Precision agriculture, buffer zones, and wetland restoration reduce
+                        nutrient runoff into
+                        waterways.</p>
+                </div>
+
+                <div class="research-card">
+                    <h3 data-i18n="researchCard3Title">Biological Controls</h3>
+                    <p data-i18n="researchCard3Text">Research into beneficial bacteria, algae-eating organisms, and
+                        natural competitors that can
+                        suppress harmful blooms.</p>
+                </div>
+
+                <div class="research-card">
+                    <h3 data-i18n="researchCard4Title">Climate Adaptation</h3>
+                    <p data-i18n="researchCard4Text">Strategies to manage blooms in warming waters, including improved
+                        water circulation and shade
+                        structures.</p>
+                </div>
+            </section>
+
+            <section class="resources-section">
+                <h2 data-i18n="resourcesTitle">📖 Additional Resources</h2>
+
+                <div class="resource-links">
+                    <h3 data-i18n="resourcesGovTitle">Government Resources</h3>
+                    <ul>
+                        <li><a href="https://www.cdc.gov/habs/index.html" target="_blank" rel="noopener noreferrer">CDC
+                                - Harmful Algal Blooms</a></li>
+                        <li><a href="https://www.usgs.gov/mission-areas/water-resources/science/harmful-algal-blooms"
+                                target="_blank" rel="noopener noreferrer">USGS - HAB Science</a></li>
+                        <li><a href="https://www.fda.gov/food/environmental-contaminants-food/harmful-algal-blooms-habs"
+                                target="_blank" rel="noopener noreferrer">FDA - Food Safety & HABs</a></li>
+                    </ul>
+
+                    <h3 data-i18n="resourcesResearchTitle">Research Institutions</h3>
+                    <ul>
+                        <li><a href="https://www.whoi.edu/what-we-do/understand/phenomena/harmful-algae/"
+                                target="_blank" rel="noopener noreferrer">Woods Hole Oceanographic Institution</a></li>
+                        <li><a href="https://www.glerl.noaa.gov/res/Centers/HABS/" target="_blank"
+                                rel="noopener noreferrer">NOAA Great Lakes Environmental Research Lab</a></li>
+                        <li><a href="https://www.nccos.noaa.gov/topics/coastal-hazards/hab/" target="_blank"
+                                rel="noopener noreferrer">NOAA National Centers for Coastal Ocean Science</a></li>
+                    </ul>
+
+                    <h3 data-i18n="resourcesEduTitle">Educational Materials</h3>
+                    <ul>
+                        <li><a href="https://oceanservice.noaa.gov/hazards/hab/" target="_blank"
+                                rel="noopener noreferrer">NOAA Ocean Service - HAB Education</a></li>
+                        <li><a href="https://www.epa.gov/nutrientpollution/sources-and-solutions" target="_blank"
+                                rel="noopener noreferrer">EPA - Nutrient Pollution Solutions</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="action-section">
+                <h2 data-i18n="actionTitle">💪 What You Can Do</h2>
+                <div class="action-grid">
+                    <div class="action-card">
+                        <h3 data-i18n="actionCard1Title">At Home</h3>
+                        <ul>
+                            <li data-i18n="actionCard1Item1">Use phosphate-free detergents</li>
+                            <li data-i18n="actionCard1Item2">Properly maintain septic systems</li>
+                            <li data-i18n="actionCard1Item3">Reduce fertilizer use on lawns</li>
+                            <li data-i18n="actionCard1Item4">Plant native vegetation near water</li>
+                        </ul>
+                    </div>
+                    <div class="action-card">
+                        <h3 data-i18n="actionCard2Title">In Your Community</h3>
+                        <ul>
+                            <li data-i18n="actionCard2Item1">Support watershed protection programs</li>
+                            <li data-i18n="actionCard2Item2">Participate in water quality monitoring</li>
+                            <li data-i18n="actionCard2Item3">Advocate for better stormwater management</li>
+                            <li data-i18n="actionCard2Item4">Report algae blooms to local authorities</li>
+                        </ul>
+                    </div>
+                    <div class="action-card">
+                        <h3 data-i18n="actionCard3Title">Stay Informed</h3>
+                        <ul>
+                            <li data-i18n="actionCard3Item1">Check local water quality reports</li>
+                            <li data-i18n="actionCard3Item2">Follow bloom alerts and advisories</li>
+                            <li data-i18n="actionCard3Item3">Learn to identify harmful blooms</li>
+                            <li data-i18n="actionCard3Item4">Share knowledge with others</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p data-i18n="footerText">This simulator is for educational purposes. For official water quality
+                information, consult your local
+                environmental agency.</p>
+            <p><a href="index.html" data-i18n="returnLink">← Return to Simulator</a></p>
+        </footer>
+    </div>
+</body>
+
+</html>

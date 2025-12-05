@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algae Bloom Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>🌊 Algae Bloom Simulator</h1>
+                <p>Manage environmental factors to control algae growth</p>
+            </div>
+            <div class="header-controls">
+                <div class="control-row">
+                    <button id="langBtn" class="lang-toggle">Tiếng Việt</button>
+                    <button id="darkModeBtn" class="dark-mode-toggle">🌙 Dark Mode</button>
+                </div>
+                <div class="control-row">
+                    <button id="scenariosBtn" class="scenarios-btn">🎯 Scenarios</button>
+                    <button id="exportBtn" class="export-btn">📊 Export Report</button>
+                    <a href="learn-more.html" class="learn-more-btn" target="_blank">📚 Learn More</a>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="canvas-section">
+                <canvas id="waterCanvas" width="600" height="400"></canvas>
+
+                <!-- Scenario Status Indicator -->
+                <div id="scenarioStatus" class="scenario-status" style="display: none;">
+                    <div class="scenario-info">
+                        <h3 id="scenarioName">Challenge Active</h3>
+                        <div class="scenario-progress">
+                            <div class="progress-item">
+                                <span class="progress-label" data-i18n="scenarioTimeLeft">Time Left:</span>
+                                <span id="scenarioTimeLeft" class="progress-value">60 days</span>
+                            </div>
+                            <div class="progress-item">
+                                <span class="progress-label" data-i18n="scenarioBudgetLeft">Budget Left:</span>
+                                <span id="scenarioBudgetLeft" class="progress-value">$500K</span>
+                            </div>
+                            <div class="progress-item">
+                                <span class="progress-label" data-i18n="scenarioGoalLabel">Goal:</span>
+                                <span id="scenarioGoal" class="progress-value">Coverage &lt; 20%</span>
+                            </div>
+                        </div>
+                        <div id="scenarioResult" class="scenario-result" style="display: none;"></div>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Algae Coverage:</span>
+                        <span id="coverage" class="stat-value">0%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Water Quality:</span>
+                        <span id="quality" class="stat-value">Good</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Day:</span>
+                        <span id="day" class="stat-value">1</span>
+                    </div>
+                </div>
+
+                <div class="wildlife-indicators">
+                    <h3>🐟 Ecosystem Health</h3>
+                    <div class="wildlife-grid">
+                        <div class="wildlife-item" id="fish">
+                            <span class="wildlife-icon">🐟</span>
+                            <span class="wildlife-label">Fish</span>
+                            <span class="wildlife-status">Healthy</span>
+                        </div>
+                        <div class="wildlife-item" id="birds">
+                            <span class="wildlife-icon">🦆</span>
+                            <span class="wildlife-label">Birds</span>
+                            <span class="wildlife-status">Present</span>
+                        </div>
+                        <div class="wildlife-item" id="plants">
+                            <span class="wildlife-icon">🌿</span>
+                            <span class="wildlife-label">Plants</span>
+                            <span class="wildlife-status">Thriving</span>
+                        </div>
+                        <div class="wildlife-item" id="oxygen">
+                            <span class="wildlife-icon">💨</span>
+                            <span class="wildlife-label">Oxygen</span>
+                            <span class="wildlife-status">Normal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="statistics-dashboard">
+                    <h3>📊 Statistics Dashboard</h3>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <span class="stat-number" id="peakCoverage">0%</span>
+                            <span class="stat-desc">Peak Coverage</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number" id="daysHealthy">0</span>
+                            <span class="stat-desc">Days Healthy</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number" id="interventions">0</span>
+                            <span class="stat-desc">Interventions</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number" id="avgQuality">Good</span>
+                            <span class="stat-desc">Avg Quality</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-log">
+                    <h3>📰 Environmental Impact Log</h3>
+                    <div id="eventFeed" class="event-feed">
+                        <div class="event-item neutral">
+                            <span class="event-day">Day 1</span>
+                            <span class="event-text">Simulation started. Water ecosystem is stable.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls-section">
+                <div class="factors-panel">
+                    <h2>Environmental Factors</h2>
+
+                    <div class="factor">
+                        <div class="factor-header">
+                            <span class="factor-icon">🌡️</span>
+                            <label>Temperature: <span id="tempValue">20</span>°C</label>
+                            <span class="info-icon"
+                                data-tooltip="Algae thrive at 20-30°C. Higher temps speed growth until it gets too hot (35°C+). Cold water slows reproduction.">ℹ️</span>
+                        </div>
+                        <input type="range" id="temperature" min="10" max="35" value="20">
+                    </div>
+
+                    <div class="factor">
+                        <div class="factor-header">
+                            <span class="factor-icon">🧪</span>
+                            <label>Nutrient Level: <span id="nutrientValue">50</span>%</label>
+                            <span class="info-icon"
+                                data-tooltip="Nitrogen and phosphorus from fertilizers fuel algae growth. High nutrients = rapid blooms. Main cause of eutrophication.">ℹ️</span>
+                        </div>
+                        <input type="range" id="nutrients" min="0" max="100" value="50">
+                    </div>
+
+                    <div class="factor">
+                        <div class="factor-header">
+                            <span class="factor-icon">☀️</span>
+                            <label>Sunlight: <span id="sunlightValue">70</span>%</label>
+                            <span class="info-icon"
+                                data-tooltip="Algae need light for photosynthesis. More sunlight = more energy for growth. Cloudy days or shade reduce blooms.">ℹ️</span>
+                        </div>
+                        <input type="range" id="sunlight" min="0" max="100" value="70">
+                    </div>
+
+                    <div class="factor">
+                        <div class="factor-header">
+                            <span class="factor-icon">🌊</span>
+                            <label>Water Flow: <span id="flowValue">50</span>%</label>
+                            <span class="info-icon"
+                                data-tooltip="Moving water disperses algae and brings oxygen. Stagnant water allows blooms to concentrate and spread rapidly.">ℹ️</span>
+                        </div>
+                        <input type="range" id="waterFlow" min="0" max="100" value="50">
+                    </div>
+                </div>
+
+                <div class="actions-panel">
+                    <h2>Management Actions</h2>
+
+                    <button class="action-btn" id="addFilter">
+                        <span class="btn-content">
+                            <span class="btn-icon">🔧</span>
+                            <span class="btn-text">Install Water Filter</span>
+                            <span class="btn-price">$50K</span>
+                        </span>
+                        <span class="btn-tooltip">🔧 MAINTENANCE (90 days): Removes 30% of nutrients through mechanical
+                            filtration. Filters clog and need replacement.</span>
+                    </button>
+
+                    <button class="action-btn" id="addPlants">
+                        <span class="btn-content">
+                            <span class="btn-icon">🌱</span>
+                            <span class="btn-text">Add Aquatic Plants</span>
+                            <span class="btn-price">$25K</span>
+                        </span>
+                        <span class="btn-tooltip">🔧 MAINTENANCE (120 days): Native plants compete with algae for
+                            nutrients. Plants die naturally and need replanting.</span>
+                    </button>
+
+                    <button class="action-btn" id="addAeration">
+                        <span class="btn-content">
+                            <span class="btn-icon">💨</span>
+                            <span class="btn-text">Install Aeration System</span>
+                            <span class="btn-price">$75K</span>
+                        </span>
+                        <span class="btn-tooltip">🔧 MAINTENANCE (100 days): Increases dissolved oxygen, disrupts algae
+                            mats. Equipment requires regular servicing.</span>
+                    </button>
+
+                    <button class="action-btn" id="reduceRunoff">
+                        <span class="btn-content">
+                            <span class="btn-icon">🚧</span>
+                            <span class="btn-text">Reduce Agricultural Runoff</span>
+                            <span class="btn-price">$150K</span>
+                        </span>
+                        <span class="btn-tooltip">🔧 MAINTENANCE (150 days): Buffer zones prevent 40% of fertilizer from
+                            entering water. Vegetation needs management.</span>
+                    </button>
+
+                    <button class="action-btn" id="addShade">
+                        <span class="btn-content">
+                            <span class="btn-icon">🌳</span>
+                            <span class="btn-text">Plant Shade Trees</span>
+                            <span class="btn-price">$35K</span>
+                        </span>
+                        <span class="btn-tooltip">🔧 MAINTENANCE (180 days): Reduces sunlight by 50%, cooling water.
+                            Trees need care and some may die.</span>
+                    </button>
+
+                    <div class="emergency-section">
+                        <h3>🚨 Emergency Restoration</h3>
+
+                        <button class="action-btn emergency" id="algaeCide">
+                            <span class="btn-content">
+                                <span class="btn-icon">💊</span>
+                                <span class="btn-text">Apply Algaecide Treatment</span>
+                                <span class="btn-price">$100K</span>
+                            </span>
+                            <span class="btn-tooltip">⏱️ TEMPORARY (30 days): Emergency chemical treatment. Kills 50% of
+                                algae quickly but may harm other organisms. Effects fade over time. Can be
+                                reapplied.</span>
+                        </button>
+
+                        <button class="action-btn emergency" id="dredging">
+                            <span class="btn-content">
+                                <span class="btn-icon">🚜</span>
+                                <span class="btn-text">Dredge Sediment</span>
+                                <span class="btn-price">$200K</span>
+                            </span>
+                            <span class="btn-tooltip">✅ PERMANENT: Remove nutrient-rich sediment from bottom. Major
+                                one-time intervention that permanently reduces nutrients by 60%.</span>
+                        </button>
+
+                        <button class="action-btn emergency" id="bioaugmentation">
+                            <span class="btn-content">
+                                <span class="btn-icon">🦠</span>
+                                <span class="btn-text">Bioaugmentation</span>
+                                <span class="btn-price">$120K</span>
+                            </span>
+                            <span class="btn-tooltip">⏱️ TEMPORARY (60 days): Introduce beneficial bacteria that consume
+                                nutrients and outcompete harmful algae. Bacteria population declines over time. Can be
+                                reapplied.</span>
+                        </button>
+
+                        <button class="action-btn emergency" id="waterExchange">
+                            <span class="btn-content">
+                                <span class="btn-icon">🔄</span>
+                                <span class="btn-text">Water Exchange System</span>
+                                <span class="btn-price">$180K</span>
+                            </span>
+                            <span class="btn-tooltip">⏱️ TEMPORARY (20 days): Pump in fresh water and flush out
+                                algae-laden water. Immediate but short-term solution. Can be reactivated.</span>
+                        </button>
+                    </div>
+
+                    <div class="budget">
+                        <strong>Total Spent:</strong> $<span id="budget">0</span>
+                    </div>
+                </div>
+
+                <div class="control-buttons">
+                    <button id="playPause" class="control-btn">▶️ Start</button>
+                    <button id="reset" class="control-btn">🔄 Reset</button>
+                </div>
+
+                <div class="speed-control">
+                    <label for="speedSlider">
+                        <span>⏱️ Simulation Speed:</span>
+                        <span id="speedLabel">Normal</span>
+                    </label>
+                    <input type="range" id="speedSlider" min="1" max="5" value="3" step="1">
+                    <div class="speed-labels">
+                        <span>Slow</span>
+                        <span>Fast</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <h3>ℹ️ About Algae Blooms</h3>
+            <p><strong>Causes:</strong> High nutrients (nitrogen, phosphorus), warm temperatures, sunlight, and stagnant
+                water promote rapid algae growth.</p>
+            <p><strong>Effects:</strong> Depletes oxygen, harms aquatic life, produces toxins, and degrades water
+                quality.</p>
+            <p><strong>💰 Real Costs:</strong> Prices reflect actual water restoration expenses. Cleaning a single lake
+                can cost $100K-$500K. Globally, harmful algal blooms cost billions annually in lost tourism, fishing,
+                and cleanup.</p>
+        </div>
+    </div>
+
+    <!-- Scenarios Modal -->
+    <div id="scenariosModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 data-i18n="scenariosTitle">🎯 Challenge Scenarios</h2>
+            <p data-i18n="scenariosSubtitle">Test your skills with real-world inspired challenges</p>
+
+            <div class="scenarios-grid">
+                <div class="scenario-card" data-scenario="lake-erie">
+                    <h3 data-i18n="scenario1Title">🏞️ Save Lake Erie</h3>
+                    <p data-i18n="scenario1Desc">Agricultural runoff has created severe blooms. Budget: $500K. Goal:
+                        Reduce coverage below 20% within 60 days.</p>
+                    <div class="scenario-stats">
+                        <span>⏱️ 60 days</span>
+                        <span>💰 $500K</span>
+                        <span>🎯 &lt;20% coverage</span>
+                    </div>
+                    <button class="scenario-btn" data-i18n="startScenario">Start Challenge</button>
+                </div>
+
+                <div class="scenario-card" data-scenario="caribbean-crisis">
+                    <h3 data-i18n="scenario2Title">🌊 Caribbean Sargassum Crisis</h3>
+                    <p data-i18n="scenario2Desc">Massive Sargassum bloom threatens tourism. Budget: $1M. Goal: Maintain
+                        coverage below 30% for 90 days.</p>
+                    <div class="scenario-stats">
+                        <span>⏱️ 90 days</span>
+                        <span>💰 $1M</span>
+                        <span>🎯 &lt;30% sustained</span>
+                    </div>
+                    <button class="scenario-btn" data-i18n="startScenario">Start Challenge</button>
+                </div>
+
+                <div class="scenario-card" data-scenario="florida-red-tide">
+                    <h3 data-i18n="scenario3Title">🔴 Florida Red Tide Emergency</h3>
+                    <p data-i18n="scenario3Desc">Toxic red tide event. Budget: $750K. Goal: Restore water quality to
+                        "Good" within 45 days.</p>
+                    <div class="scenario-stats">
+                        <span>⏱️ 45 days</span>
+                        <span>💰 $750K</span>
+                        <span>🎯 Good quality</span>
+                    </div>
+                    <button class="scenario-btn" data-i18n="startScenario">Start Challenge</button>
+                </div>
+
+                <div class="scenario-card" data-scenario="toledo-water">
+                    <h3 data-i18n="scenario4Title">💧 Toledo Water Crisis</h3>
+                    <p data-i18n="scenario4Desc">Cyanobacteria contaminated drinking water. Budget: $300K. Goal: Zero
+                        coverage within 30 days.</p>
+                    <div class="scenario-stats">
+                        <span>⏱️ 30 days</span>
+                        <span>💰 $300K</span>
+                        <span>🎯 0% coverage</span>
+                    </div>
+                    <button class="scenario-btn" data-i18n="startScenario">Start Challenge</button>
+                </div>
+
+                <div class="scenario-card" data-scenario="free-play">
+                    <h3 data-i18n="scenario5Title">🎮 Free Play</h3>
+                    <p data-i18n="scenario5Desc">No limits, no goals. Experiment with different strategies and see what
+                        happens.</p>
+                    <div class="scenario-stats">
+                        <span>⏱️ Unlimited</span>
+                        <span>💰 Unlimited</span>
+                        <span>🎯 Explore</span>
+                    </div>
+                    <button class="scenario-btn" data-i18n="startScenario">Start Challenge</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="translations.js"></script>
+    <script src="simulation.js"></script>
+    <script src="features.js"></script>
+</body>
+
+</html>
